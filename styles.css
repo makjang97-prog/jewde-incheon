@@ -289,13 +289,14 @@ ul { padding: 0; list-style: none; }
 }
 .hero-ko-title .hero-brand {
   display: block;
-  margin-top: .28em;
+  margin-top: .34em;
   font-size: .66em;
   letter-spacing: .02em;
   color: var(--ink-soft);
 }
 
 .hero-tagline {
+  margin-top: clamp(26px, 3.4vh, 34px);
   font-family: var(--display);
   font-weight: 300;
   font-size: clamp(12px, 1.45vw, 15px);
