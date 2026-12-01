@@ -269,23 +269,49 @@ ul { padding: 0; list-style: none; }
   padding-left: .42em;
 }
 
-.hero-title { display: flex; flex-direction: column; align-items: center; }
-
-.hero-en {
-  font-family: var(--display);
-  font-weight: 300;
-  font-size: clamp(38px, 6.4vw, 76px);
-  line-height: 1.22;
-  letter-spacing: .045em;
-  color: var(--ink);
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2vh, 20px);
 }
-.hero-ko {
-  margin-top: clamp(16px, 2.4vh, 26px);
+
+/* H1 — 검색 핵심어가 담긴 한국어 제목 (영문 슬로건은 아래 태그라인으로 내림) */
+.hero-ko-title {
   font-family: var(--serif);
   font-weight: 300;
-  font-size: clamp(16px, 2vw, 21px);
-  letter-spacing: .16em;
+  font-size: clamp(28px, 4.2vw, 48px);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.hero-ko-title .hero-brand {
+  display: block;
+  margin-top: .28em;
+  font-size: .66em;
+  letter-spacing: .02em;
   color: var(--ink-soft);
+}
+
+.hero-tagline {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(12px, 1.45vw, 15px);
+  line-height: 1.7;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: #7d8388;
+}
+.hero-tagline-ko {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: clamp(12px, 1.4vw, 14px);
+  letter-spacing: .2em;
+  color: var(--muted);
+  text-transform: none;
 }
 
 .hero-rule {
@@ -494,7 +520,79 @@ ul { padding: 0; list-style: none; }
 }
 
 /* =========================================================
-   02 Atelier
+   02 Collection
+   ========================================================= */
+
+.collection { background: #fff; }
+
+.collection .section-desc { max-width: 60ch; }
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.collection-item {
+  padding: clamp(26px, 3vw, 38px);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  transition: background .4s var(--ease);
+}
+.collection-item:hover { background: #fbfbfc; }
+
+.collection-no {
+  display: block;
+  margin-bottom: 18px;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: .2em;
+  color: #b0b5b9;
+}
+
+.collection-item h3 {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.6vw, 18.5px);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: .01em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.collection-item h3 span {
+  display: block;
+  margin-top: 4px;
+  font-size: .78em;
+  font-weight: 300;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+.collection-item p {
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: #6c7074;
+}
+
+.collection-note {
+  margin-top: clamp(34px, 4vw, 48px);
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+  max-width: 78ch;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--body);
+}
+.collection-note strong,
+.collection-note b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.collection-note br + br { display: none; }
+
+/* =========================================================
+   03 Atelier
    ========================================================= */
 
 .atelier {
@@ -1090,6 +1188,8 @@ ul { padding: 0; list-style: none; }
   .about-grid { grid-template-columns: 1fr; gap: 54px; }
   .about-figure { margin-bottom: 40px; }
 
+  .collection-grid { grid-template-columns: repeat(2, 1fr); }
+
   .atelier-grid { grid-template-columns: 1fr; gap: 52px; }
   .promise-grid { grid-template-columns: 1fr; }
   .visit-grid { grid-template-columns: 1fr; }
@@ -1135,8 +1235,9 @@ ul { padding: 0; list-style: none; }
   .hero-rings { width: 112vw; opacity: .38; }
   .hero-lines::before { left: 8%; }
   .hero-lines::after { right: 8%; }
-  .hero-en { font-size: clamp(34px, 10vw, 44px); letter-spacing: .02em; line-height: 1.25; }
-  .hero-ko { font-size: 14px; letter-spacing: .12em; }
+  .hero-ko-title { font-size: clamp(24px, 7.1vw, 33px); line-height: 1.55; }
+  .hero-tagline { font-size: 10.5px; letter-spacing: .16em; }
+  .hero-tagline-ko { font-size: 11.5px; letter-spacing: .12em; }
   .hero-sub { font-size: 12.5px; }
   .hero-actions .btn { flex: 1 1 140px; min-width: 0; padding: 15px 20px; font-size: 13px; }
 
@@ -1148,6 +1249,10 @@ ul { padding: 0; list-style: none; }
   .facts li:last-child { border-bottom: 0; }
   .fact-num { font-size: 30px; }
   .fact-label br { display: none; }
+
+  .collection-grid { grid-template-columns: 1fr; }
+  .collection-item { padding: 24px 22px; }
+  .collection-no { margin-bottom: 12px; }
 
   .promise-card { padding: 30px 24px; }
   .promise-no { top: 28px; right: 24px; }

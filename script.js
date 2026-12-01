@@ -63,7 +63,7 @@
   }
 
   /* ---------- nav scroll spy ---------- */
-  const sectionIds = ["about", "atelier", "promise", "channel", "faq", "visit"];
+  const sectionIds = ["about", "collection", "atelier", "promise", "channel", "faq", "visit"];
   const navLinks = Array.from(document.querySelectorAll("#nav a")).filter(
     (a) => !a.classList.contains("nav-cta")
   );
