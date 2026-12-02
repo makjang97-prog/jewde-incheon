@@ -37,6 +37,7 @@ git push
 - **공유 썸네일**: `assets/og.html`을 고친 뒤 스크립트로 `og-image.png`를 다시 캡처합니다.
 - **FAQ**: `/faq`는 `faq.html`(Vercel rewrite `/faq` → `/faq.html`). 질문·답변 문구를 고칠 때는 본문과 `faq.html`의 `FAQPage` JSON-LD를 **같은 문장으로** 함께 수정합니다(구조화 데이터 불일치 방지). 홈페이지 FAQ 9문항은 `index.html` `#faq` 섹션과 그 안의 `FAQPage` JSON-LD가 짝을 이룹니다.
 - **AI 검색 크롤러**: `robots.txt`에 `OAI-SearchBot`·`ChatGPT-User`·`GPTBot`·`Googlebot`·`Yeti` 등을 명시적으로 허용했습니다.
+- **구글 서치콘솔 소유확인 파일**: `googlec16f04b00646100e.html`(루트). 검색콘솔 소유 확인용이므로 **삭제하지 마세요**. 지우면 Search Console 속성 인증이 해제됩니다.
 
 ## 배포
 
