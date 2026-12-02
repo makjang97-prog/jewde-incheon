@@ -1096,6 +1096,158 @@ ul { padding: 0; list-style: none; }
 .mobile-bar { display: none; }
 
 /* =========================================================
+   FAQ page (/faq)
+   ========================================================= */
+
+.page-hero {
+  padding: calc(var(--header-h) + clamp(54px, 7vw, 88px)) 0 clamp(38px, 5vw, 56px);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+.page-crumb a { color: var(--muted); border-bottom: 1px solid transparent; }
+.page-crumb a:hover { color: var(--ink); border-bottom-color: var(--line); }
+.page-crumb span[aria-hidden] { color: #c9ced2; }
+
+.page-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(30px, 4.4vw, 48px);
+  line-height: 1.45;
+  letter-spacing: .005em;
+  color: var(--ink);
+}
+
+.page-sub {
+  margin-top: 20px;
+  max-width: 64ch;
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--muted);
+}
+
+.faq-toc {
+  margin-top: clamp(30px, 4vw, 44px);
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(20px, 4vw, 60px);
+}
+.faq-toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  transition: color .25s;
+}
+.faq-toc a:hover { color: #000; }
+.toc-no {
+  flex: 0 0 auto;
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+
+.faq-page { padding: clamp(56px, 8vw, 96px) 0; }
+
+.faq-entries { border-top: 1px solid var(--ink); }
+
+.faq-entry {
+  padding: clamp(28px, 4vw, 44px) 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+.faq-entry-no {
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: .2em;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.faq-entry h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(16.5px, 1.95vw, 21px);
+  line-height: 1.7;
+  letter-spacing: .005em;
+  color: var(--ink);
+}
+.faq-entry-a {
+  margin-top: 16px;
+  max-width: 78ch;
+}
+.faq-entry-a p {
+  font-size: 15px;
+  line-height: 2;
+  color: #5d6165;
+}
+
+.faq-updated {
+  margin-top: 34px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 홈페이지 FAQ 섹션 → /faq 안내 링크 */
+.faq-more { margin-top: 34px; }
+
+.faq-close { background: var(--bg-alt); padding: clamp(64px, 9vw, 112px) 0; }
+.faq-close-inner {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+.faq-close .section-no { margin-bottom: 22px; }
+.faq-close .section-title { font-size: clamp(24px, 3.1vw, 36px); line-height: 1.6; }
+.faq-close-desc { margin-top: 20px; font-size: 14px; color: var(--muted); }
+.faq-close-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+.faq-close-info {
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.faq-close-info > div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.faq-close-info dt { color: var(--muted); font-size: 12px; letter-spacing: .02em; }
+.faq-close-info dd { color: var(--ink-soft); line-height: 1.8; }
+.faq-close-info a { color: var(--ink); border-bottom: 1px solid #c9ced2; }
+
+.faq-links { padding: clamp(56px, 7vw, 88px) 0; }
+.faq-link-list { border-top: 1px solid var(--line); }
+.faq-link-list li { border-bottom: 1px solid var(--line-soft); }
+.faq-link-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 2px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  transition: color .25s;
+}
+.faq-link-list a span { color: var(--muted); }
+.faq-link-list a:hover { color: #000; }
+
+/* =========================================================
    Reveal animation
    ========================================================= */
 
@@ -1272,4 +1424,24 @@ ul { padding: 0; list-style: none; }
   .visit-map { min-height: 0; }
   .visit-map img { aspect-ratio: 4 / 4.4; }
   .map-label { left: 50%; right: auto; top: calc(50% + 36px); transform: translateX(-50%); text-align: center; }
+}
+
+/* =========================================================
+   FAQ page — Responsive
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .faq-close-inner { grid-template-columns: 1fr; gap: 40px; }
+  .page-hero { padding-top: calc(var(--header-h) + 44px); }
+}
+
+@media (max-width: 700px) {
+  .faq-toc { grid-template-columns: 1fr; }
+  .faq-toc a { font-size: 13px; }
+  .faq-entry-a p { font-size: 14.5px; }
+  .faq-close-info > div { grid-template-columns: 72px 1fr; gap: 12px; }
+}
+
+@media (max-width: 600px) {
+  .faq-close-actions .btn { flex: 1 1 140px; min-width: 0; }
 }

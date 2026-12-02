@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/faq", "destination": "/faq.html" },
     { "source": "/go-booking", "destination": "/api/go-booking" },
     { "source": "/clicks", "destination": "/api/clicks" }
   ],

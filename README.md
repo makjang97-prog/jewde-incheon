@@ -8,6 +8,7 @@ https://jewdeincheon.com
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 페이지 전체(문구·섹션·구조화 데이터 JSON-LD) |
+| `faq.html` | FAQ 전용 페이지 `/faq` — 인천 웨딩밴드·결혼반지 10문 10답, `FAQPage` JSON-LD |
 | `styles.css` | 색·서체·여백·반응형 (`:root` 변수) |
 | `script.js` | 헤더·모바일 메뉴·스크롤 효과·FAQ·메일 유입 추적 |
 | `assets/map.jpg` | 매장 주변 약도 — 컬러 OpenStreetMap 타일 (2026-11 생성) |
@@ -34,6 +35,8 @@ git push
 - **주소·전화·운영시간**: `index.html`의 `#visit` 섹션과 `<footer>`, 그리고 JSON-LD
   (`JewelryStore`) 세 곳을 함께 수정합니다.
 - **공유 썸네일**: `assets/og.html`을 고친 뒤 스크립트로 `og-image.png`를 다시 캡처합니다.
+- **FAQ**: `/faq`는 `faq.html`(Vercel rewrite `/faq` → `/faq.html`). 질문·답변 문구를 고칠 때는 본문과 `faq.html`의 `FAQPage` JSON-LD를 **같은 문장으로** 함께 수정합니다(구조화 데이터 불일치 방지). 홈페이지 FAQ 9문항은 `index.html` `#faq` 섹션과 그 안의 `FAQPage` JSON-LD가 짝을 이룹니다.
+- **AI 검색 크롤러**: `robots.txt`에 `OAI-SearchBot`·`ChatGPT-User`·`GPTBot`·`Googlebot`·`Yeti` 등을 명시적으로 허용했습니다.
 
 ## 배포
 
