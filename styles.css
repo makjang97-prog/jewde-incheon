@@ -1103,6 +1103,13 @@ ul { padding: 0; list-style: none; }
    FAQ page (/faq)
    ========================================================= */
 
+.page-hero,
+.faq-close,
+.faq-links {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 .page-hero {
   padding: calc(var(--header-h) + clamp(54px, 7vw, 88px)) 0 clamp(38px, 5vw, 56px);
   background: #fff;
